@@ -1,0 +1,119 @@
+{
+  "name": "chat.web",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "1cd5eeb7-e75b-4aef-af93-d96840d6d47b",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -144,
+        48
+      ],
+      "id": "80892d76-3baa-4cd9-9114-0d28d6613bb9",
+      "name": "Webhook",
+      "webhookId": "1cd5eeb7-e75b-4aef-af93-d96840d6d47b"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        192,
+        160
+      ],
+      "id": "69766d24-7de7-41b9-9857-c314c34de245",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        576,
+        80
+      ],
+      "id": "7c290888-36b6-4566-a766-33a5bbf812de",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        64,
+        368
+      ],
+      "id": "502dc2e0-0776-4b12-b314-400c16d4b0ad",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "s02gDJ1nPgUnFQVp",
+          "name": "new"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "cec130fe-9d4b-4806-8ffb-84ee78083a73",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0b7b897b604b5801cb942eca19a70e305d8b2693ab658e996a5d6186bf79f886"
+  },
+  "id": "sDppuX8nRrUkXETsRcPVC",
+  "tags": []
+}
